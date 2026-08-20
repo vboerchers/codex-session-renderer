@@ -1,4 +1,5 @@
 import importlib.util
+from importlib.machinery import SourceFileLoader
 import json
 import re
 import tempfile
@@ -6,8 +7,9 @@ import unittest
 from pathlib import Path
 
 
-SCRIPT = Path(__file__).with_name("codex-session-to-markdown.py")
-SPEC = importlib.util.spec_from_file_location("session_renderer", SCRIPT)
+SCRIPT = Path(__file__).with_name("codex-session-renderer")
+LOADER = SourceFileLoader("session_renderer", str(SCRIPT))
+SPEC = importlib.util.spec_from_loader(LOADER.name, LOADER)
 renderer = importlib.util.module_from_spec(SPEC)
 assert SPEC.loader is not None
 SPEC.loader.exec_module(renderer)
